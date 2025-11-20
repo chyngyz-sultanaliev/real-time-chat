@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Real-time Chat</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="shortcut icon" href="./assets/icon.webp" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">Realtime Chat</div>
+        <div class="auth">
+          <input id="username" placeholder="Enter username" />
+          <button id="btnRegister">Start</button>
+        </div>
+
+        <div class="channels">
+          <h4>Channels</h4>
+          <ul id="channelsList"></ul>
+          <input id="newChannel" placeholder="New channel name" />
+          <button id="btnCreateChannel">Create</button>
+        </div>
+
+        <div class="search">
+          <h4>Search users</h4>
+          <input id="searchInput" placeholder="Search by name" />
+          <ul id="searchResults"></ul>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <div id="currentChannel">Not connected</div>
+          <div id="creatorIndicator"></div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <aside class="participants">
+          <h4>Participants</h4>
+          <ul id="participantsList"></ul>
+        </aside>
+
+        <form id="msgForm" class="composer">
+          <input
+            id="msgInput"
+            placeholder="Type a message..."
+            autocomplete="off"
+          />
+          <button type="submit">Send</button>
+          <button id="btnLeave" type="button">Leave</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

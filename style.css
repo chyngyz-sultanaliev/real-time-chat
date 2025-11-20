@@ -1,0 +1,109 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#06b6d4;
+  --muted:#9aa4b2;
+  --text:#e6eef6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, system-ui, Arial;
+  background:linear-gradient(180deg,#071229 0%, #071a2b 100%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.app{
+  width:100%;
+  max-width:1100px;
+  height:80vh;
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  gap:16px;
+}
+.sidebar{
+  background:var(--card);
+  padding:14px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:0;
+}
+.brand{
+  font-weight:700;
+  font-size:18px;
+  color:var(--accent);
+  text-align:center;
+}
+.auth input, .channels input, .search input{
+  width:100%;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:transparent;
+  color:var(--text);
+}
+.auth button, .channels button{
+  margin-top:8px;
+  width:100%;
+  padding:8px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:#032; font-weight:600;
+  cursor:pointer;
+}
+
+.channels, .search { overflow:auto; flex:1 }
+.channels h4, .search h4 { margin:8px 0 6px 0; color:var(--muted); font-size:13px }
+#channelsList, #searchResults { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px }
+#channelsList li, #searchResults li { padding:8px; border-radius:8px; background:rgba(255,255,255,0.02); cursor:pointer; display:flex; justify-content:space-between; align-items:center }
+
+.chat-area{
+  display:grid;
+  grid-template-rows: auto 1fr auto;
+  gap:8px;
+  background:var(--card);
+  padding:12px;
+  border-radius:12px;
+  position:relative;
+  min-height:0;
+}
+.chat-header{ display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.03) }
+.messages{
+  overflow:auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.message{ max-width:70%; padding:10px; border-radius:10px; background:rgba(255,255,255,0.03) }
+.message.me{ margin-left:auto; background:rgba(6,182,212,0.12) }
+.message .meta{ font-size:12px; color:var(--muted); margin-bottom:6px }
+
+.participants{
+  position:absolute;
+  right:12px;
+  top:64px;
+  width:170px;
+  background:rgba(0,0,0,0.25);
+  border-radius:8px;
+  padding:8px;
+}
+.participants h4{ margin:0 0 8px 0; font-size:13px; color:var(--muted) }
+#participantsList { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px }
+.participant { display:flex; justify-content:space-between; align-items:center; padding:6px; background:rgba(255,255,255,0.02); border-radius:6px; font-size:13px }
+.participant .kick { margin-left:8px; background:#ff6b6b; color:#fff; border:none; padding:4px 6px; border-radius:6px; cursor:pointer }
+
+.composer{ display:flex; gap:8px; padding-top:8px; align-items:center }
+.composer input{ flex:1; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:var(--text) }
+.composer button{ padding:10px 12px; border-radius:8px; border:none; background:var(--accent); color:#032; font-weight:600; cursor:pointer }
+@media (max-width:900px){
+  .app{ grid-template-columns:1fr; grid-template-rows:auto 1fr; height:90vh }
+  .participants{ position:static; width:auto; order:3 }
+}
